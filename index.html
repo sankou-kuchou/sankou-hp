@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三幸空調 | 香川県・岡山の空調工事</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP',sans-serif;color:#222;background:#fff;}
+a{text-decoration:none;color:inherit;}
+:root{--blue-dark:#1a3a6b;--blue-main:#1e50a2;--blue-light:#eef2fa;}
+header{background:#fff;border-bottom:1px solid #c8d6ee;position:sticky;top:0;z-index:100;padding:0 24px;}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-size:22px;font-weight:700;color:var(--blue-main);letter-spacing:.04em;}
+.logo span{color:#555;font-size:13px;font-weight:400;display:block;letter-spacing:.08em;}
+nav{display:flex;gap:32px;}
+nav a{font-size:14px;color:#333;font-weight:500;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s;}
+nav a:hover{color:var(--blue-main);border-bottom-color:var(--blue-main);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{display:block;width:24px;height:2px;background:#333;}
+.mobile-nav{display:none;background:#fff;border-top:1px solid #c8d6ee;position:fixed;top:64px;left:0;right:0;z-index:99;padding:16px 24px;}
+.mobile-nav a{display:block;padding:14px 0;font-size:16px;color:#333;border-bottom:1px solid #f0f0f0;}
+.mobile-nav.open{display:block;}
+.hero{position:relative;overflow:hidden;height:520px;background:var(--blue-main);}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;}
+.slide.active{opacity:1;}
+.slide-bg{width:100%;height:100%;background-size:cover;background-position:center;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(120deg,rgba(26,58,107,.78) 40%,rgba(26,58,107,.35));}
+.hero-text{position:absolute;top:50%;left:8%;transform:translateY(-50%);}
+.hero-text-box{border:2px solid rgba(255,255,255,.75);border-radius:6px;padding:28px 36px;background:rgba(0,20,60,.22);backdrop-filter:blur(2px);display:inline-block;}
+.hero-text-box h1{font-size:clamp(22px,3.5vw,42px);font-weight:700;line-height:1.5;letter-spacing:.06em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4);}
+.hero-text-box p{margin-top:14px;font-size:clamp(13px,1.4vw,16px);color:#fff;opacity:.92;line-height:1.8;text-shadow:0 1px 4px rgba(0,0,0,.4);}
+.cta{display:inline-block;margin-top:24px;background:var(--blue-main);color:#fff;padding:13px 30px;border-radius:4px;font-weight:700;font-size:15px;letter-spacing:.06em;transition:background .2s;border:2px solid rgba(255,255,255,.5);}
+.cta:hover{background:var(--blue-dark);}
+.dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .3s;}
+.dot.active{background:#fff;}
+section{padding:72px 24px;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-title{text-align:center;margin-bottom:48px;}
+.section-title h2{font-size:clamp(22px,3vw,32px);font-weight:700;color:var(--blue-main);letter-spacing:.06em;}
+.section-title p{margin-top:10px;font-size:14px;color:#888;letter-spacing:.1em;}
+.section-title .bar{width:40px;height:3px;background:var(--blue-main);margin:12px auto 0;}
+#service{background:var(--blue-light);}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;}
+.service-card{background:#fff;border-radius:8px;padding:36px 28px;border-top:4px solid var(--blue-main);box-shadow:0 2px 16px rgba(30,80,162,.08);}
+.service-card .icon{font-size:36px;margin-bottom:16px;}
+.service-card h3{font-size:18px;font-weight:700;color:var(--blue-main);margin-bottom:12px;}
+.service-card p{font-size:14px;color:#555;line-height:1.8;}
+.service-card .badge{display:inline-block;margin-top:14px;font-size:12px;background:#e0e8f8;color:var(--blue-dark);padding:4px 12px;border-radius:20px;font-weight:600;}
+#about{background:#fff;}
+.about-table{width:100%;border-collapse:collapse;font-size:15px;}
+.about-table tr{border-bottom:1px solid #eee;}
+.about-table th{width:160px;text-align:left;padding:18px 0;color:var(--blue-main);font-weight:600;vertical-align:top;}
+.about-table td{padding:18px 0;color:#333;line-height:1.7;}
+#recruit{background:var(--blue-light);}
+.recruit-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.recruit-text h3{font-size:22px;font-weight:700;color:var(--blue-main);margin-bottom:16px;}
+.recruit-text p{font-size:15px;color:#555;line-height:1.9;margin-bottom:24px;}
+.recruit-contact-btn{display:inline-block;background:var(--blue-main);color:#fff;padding:14px 32px;border-radius:4px;font-weight:700;font-size:15px;transition:background .2s;}
+.recruit-contact-btn:hover{background:var(--blue-dark);}
+.recruit-box{background:#fff;border-radius:8px;padding:28px;border-left:4px solid var(--blue-main);box-shadow:0 2px 12px rgba(30,80,162,.08);}
+.recruit-box h4{font-size:15px;font-weight:700;color:var(--blue-main);margin-bottom:10px;}
+.recruit-box p{font-size:14px;color:#555;line-height:1.8;}
+#contact{background:var(--blue-main);color:#fff;}
+.contact-inner{text-align:center;}
+.contact-inner h2{font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:12px;}
+.contact-inner p{font-size:15px;opacity:.88;margin-bottom:36px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:600px;margin:0 auto;}
+.contact-item{background:rgba(255,255,255,.15);border-radius:8px;padding:24px;border:1px solid rgba(255,255,255,.3);}
+.contact-item .label{font-size:12px;opacity:.75;letter-spacing:.1em;margin-bottom:8px;}
+.contact-item .value{font-size:18px;font-weight:700;letter-spacing:.04em;}
+.contact-item .sub{font-size:12px;opacity:.72;margin-top:6px;}
+.contact-item a{color:#fff;}
+.tel-btn{display:inline-block;margin-top:32px;background:#fff;color:var(--blue-dark);padding:16px 48px;border-radius:4px;font-size:16px;font-weight:700;letter-spacing:.04em;transition:opacity .2s;}
+.tel-btn:hover{opacity:.85;}
+footer{background:var(--blue-dark);color:#c0d0ee;padding:24px;text-align:center;font-size:13px;}
+@media(max-width:768px){nav{display:none;}.hamburger{display:flex;}.hero{height:420px;}.hero-text{left:5%;right:5%;}.hero-text-box{padding:20px 22px;}.about-table th{width:100px;}.recruit-inner{grid-template-columns:1fr;}.contact-grid{grid-template-columns:1fr;}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="logo">三幸空調<span>SANKOU AIR CONDITIONING</span></div>
+<nav><a href="#service">事業内容</a><a href="#about">会社概要</a><a href="#recruit">採用情報</a><a href="#contact">お問い合わせ</a></nav>
+<div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</div>
+</header>
+<div class="mobile-nav" id="mobileNav">
+<a href="#service" onclick="closeMenu()">事業内容</a><a href="#about" onclick="closeMenu()">会社概要</a><a href="#recruit" onclick="closeMenu()">採用情報</a><a href="#contact" onclick="closeMenu()">お問い合わせ</a>
+</div>
+<div class="hero">
+<div class="slide active"><div class="slide-bg" style="background-image:url('images/hero1.png');"></div></div>
+<div class="slide"><div class="slide-bg" style="background-image:url('images/hero2.png');"></div></div>
+<div class="hero-overlay"></div>
+<div class="hero-text">
+<div class="hero-text-box">
+<h1>快適な空気環境を、<br>確かな技術でお届けします。</h1>
+<p>香川・岡山の空調工事は三幸空調にお任せください。<br>家庭用から業務用まで、丁寧な施工で対応します。</p>
+</div>
+<a href="#contact" class="cta">無料でご相談する</a>
+</div>
+<div class="dots"><div class="dot active" onclick="goSlide(0)"></div><div class="dot" onclick="goSlide(1)"></div></div>
+</div>
+<section id="service">
+<div class="section-inner">
+<div class="section-title"><h2>事業内容</h2><p>SERVICES</p><div class="bar"></div></div>
+<div class="service-grid">
+<div class="service-card"><div class="icon">❄️</div><h3>家庭用エアコン 取付・取外し</h3><p>新築・引越し・買い替えに伴うエアコンの取付・取外しを承ります。丁寧な施工で快適な住環境をサポートします。</p><div class="badge">一般家庭向け</div></div>
+<div class="service-card"><div class="icon">🏢</div><h3>業務用エアコン 取付・取外し</h3><p>オフィス・店舗・工場などの業務用エアコンの設置・撤去に対応。大型設備も経験豊富なスタッフが対応します。</p><div class="badge">法人・店舗向け</div></div>
+<div class="service-card"><div class="icon">⚡</div><h3>設備工事（電気・管工事）</h3><p>電気設備・配管工事など、空調に関連する各種設備工事を幅広くお引き受けします。</p><div class="badge">設備工事全般</div></div>
+</div>
+<p style="text-align:center;margin-top:36px;font-size:14px;color:#666;">ご対応エリア：<strong style="color:var(--blue-main);">香川県全域・岡山県</strong>　　料金はお問い合わせください</p>
+</div>
+</section>
+<section id="about">
+<div class="section-inner">
+<div class="section-title"><h2>会社概要</h2><p>COMPANY</p><div class="bar"></div></div>
+<table class="about-table">
+<tr><th>会社名</th><td>三幸空調</td></tr>
+<tr><th>所在地</th><td>〒761-0303　香川県高松市六条町398番地2</td></tr>
+<tr><th>電話番号</th><td><a href="tel:0878691355" style="color:var(--blue-main);font-weight:600;">087-869-1355</a></td></tr>
+<tr><th>メール</th><td><a href="mailto:sankou.kuchou@gmail.com" style="color:var(--blue-main);">sankou.kuchou@gmail.com</a></td></tr>
+<tr><th>受付時間</th><td>9:00〜17:00</td></tr>
+<tr><th>定休日</th><td>土・日・祝</td></tr>
+<tr><th>対応エリア</th><td>香川県全域・岡山県</td></tr>
+</table>
+</div>
+</section>
+<section id="recruit">
+<div class="section-inner">
+<div class="section-title"><h2>採用情報</h2><p>RECRUIT</p><div class="bar"></div></div>
+<div class="recruit-inner">
+<div class="recruit-text">
+<h3>一緒に働く仲間を<br>募集しています</h3>
+<p>三幸空調では、空調工事に携わるスタッフを募集しています。未経験の方も歓迎。丁寧に指導しますのでまずはお気軽にご連絡ください。</p>
+<a href="#contact" class="recruit-contact-btn">詳細はお問い合わせください</a>
+</div>
+<div>
+<div class="recruit-box" style="margin-bottom:16px;"><h4>募集職種</h4><p>空調工事スタッフ（施工・補助）<br>経験者優遇・未経験者歓迎</p></div>
+<div class="recruit-box"><h4>勤務地</h4><p>香川県高松市</p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="section-inner contact-inner">
+<h2>お問い合わせ</h2>
+<p>工事のご依頼・ご相談はお気軽にどうぞ。お見積りは無料です。</p>
+<div class="contact-grid">
+<div class="contact-item"><div class="label">電話でのお問い合わせ</div><div class="value"><a href="tel:0878691355">087-869-1355</a></div><div class="sub">受付時間 9:00〜17:00（土日祝休）</div></div>
+<div class="contact-item"><div class="label">メールでのお問い合わせ</div><div class="value" style="font-size:13px;word-break:break-all;"><a href="mailto:sankou.kuchou@gmail.com">sankou.kuchou@gmail.com</a></div><div class="sub">24時間受付</div></div>
+</div>
+<a href="tel:0878691355" class="tel-btn">📞 今すぐ電話する</a>
+</div>
+</section>
+<footer><p>Copyright &copy; 2025 三幸空調 All Rights Reserved.</p></footer>
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+function goSlide(n){slides[current].classList.remove('active');dots[current].classList.remove('active');current=n;slides[current].classList.add('active');dots[current].classList.add('active');}
+setInterval(()=>{goSlide((current+1)%slides.length);},5000);
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileNav').classList.remove('open');}
+</script>
+</body>
+</html>
